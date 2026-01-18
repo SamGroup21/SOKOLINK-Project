@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sokolink - Mon Historique</title>
+    <!-- Liens vers les styles (FontAwesome, Global et Local) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="../css%20&%20html/style.css">
+    <link rel="stylesheet" href="historique.css">
+</head>
+
+<body>
+    <!--
+        SECTION : HEADER PRINCIPAL
+        Contient le logo, la barre de recherche globale, la navigation et les icônes utilisateur.
+    -->
+    <header>
+        <div class="logo">
+            <img src="../image/icons/LOGO%20DU%20SITE%25.png" alt="Logo SOKOLINK">
+            SOKOLINK
+        </div>
+        <div class="header-search">
+            <div class="search-box">
+                <i class="fas fa-search"></i>
+                <input type="text" id="historySearchInput" placeholder="Rechercher un produit, une commande...">
+            </div>
+        </div>
+        <nav id="mainNav">
+            <ul class="nav-links">
+                <li><a href="../css%20&%20html/page%20d'acceuil.html">Accueil</a></li>
+                <li><a href="#">Boutique</a></li>
+                <li><a href="#">Vente</a></li>
+            </ul>
+        </nav>
+
+        <div class="header-icons">
+            <button class="mobile-toggle" id="mobileToggle" aria-label="Menu">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <rect y="4" width="24" height="2" rx="1" fill="white" />
+                    <rect y="11" width="24" height="2" rx="1" fill="white" />
+                    <rect y="18" width="24" height="2" rx="1" fill="white" />
+                </svg>
+            </button>
+            <div class="icon-link cart-icon">
+                <i class="fas fa-shopping-cart"></i>
+                <span class="cart-badge"></span>
+            </div>
+            <div class="icon-link">
+                <i class="far fa-bell"></i>
+            </div>
+            <a href="#" class="btn-sell">Vendre</a>
+            <div class="user-profile">
+                <div class="header-avatar">U</div>
+                <span class="profile-text">Profile</span>
+            </div>
+        </div>
+    </header>
+
+    <main class="history-main">
+        <div class="container">
+            <!-- Fil d'ariane -->
+            <nav class="breadcrumb">
+                <a href="../css%20&%20html/page%20d'acceuil.html">Accueil</a>
+                <i class="fas fa-chevron-right"></i>
+                <a href="#">Mon Compte</a>
+                <i class="fas fa-chevron-right"></i>
+                <span>Historique des achats</span>
+            </nav>
+
+            <!-- 
+                SECTION : TITRE ET FILTRE DE DATE 
+                Affiche le titre principal et le menu déroulant pour filtrer par période.
+            -->
+            <div class="history-header-flex">
+                <div class="history-title-box">
+                    <h1>Historique des achats</h1>
+                    <p>Gérez vos commandes, suivez vos livraisons et retrouvez vos anciennes factures en un seul
+                        endroit.</p>
+                </div>
+
+                <!-- Filtre par période : Bouton déclencheur et menu déroulant -->
+                <div class="date-filter">
+                    <button class="btn-date" id="dateFilterBtn">
+                        <i class="far fa-calendar-alt"></i>
+                        <span id="selectedPeriod">Toutes les dates</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </button>
+                    <!-- Menu des options (caché par défaut) -->
+                    <div class="date-dropdown" id="dateDropdown">
+                        <div class="date-option" data-range="7">7 derniers jours</div>
+                        <div class="date-option" data-range="30">30 derniers jours</div>
+                        <div class="date-option" data-range="365">12 derniers mois</div>
+                        <div class="date-option" data-range="all">Toutes les dates</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 
+                SECTION : ONGLETS DE STATUT
+                Permet de filtrer le tableau par l'état de la commande (En cours, Livrée, etc.).
+            -->
+            <div class="history-tabs">
+                <button class="tab-item active" data-status="all">Tout</button>
+                <button class="tab-item" data-status="in-progress">En cours<span class="tab-count"></span></button>
+                <button class="tab-item" data-status="delivered">Livrées</button>
+                <button class="tab-item" data-status="cancelled">Annulées</button>
+            </div>
+
+            <!-- 
+                SECTION : TABLEAU DES COMMANDES
+                Affiche la liste détaillée des achats avec des informations sur le vendeur, la date et le prix.
+            -->
+            <div class="table-container">
+                <table class="history-table">
+                    <thead>
+                        <tr>
+                            <th>N° COMMANDE</th>
+                            <th>DATE</th>
+                            <th>ARTICLES</th>
+                            <th>STATUT</th>
+                            <th>TOTAL</th>
+                            <th>ACTION</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <!-- Commande 1 : En cours -->
+                        <tr data-status="in-progress" data-date="2026-01-14">
+                            <td>
+                                <div class="order-id">#CMD-2026-890</div>
+                                <div class="vendor-name">Vendeur: TechZone</div>
+                            </td>
+                            <td data-label="DATE">14 Jan 2026</td>
+                            <td data-label="ARTICLES">
+                                <div class="product-stack">
+                                    <img src="../image/produit/ecouteur.png" alt="Ecouteurs">
+                                    <img src="../image/produit/iphone 14 pro clear case.png" alt="Coque">
+                                </div>
+                            </td>
+                            <td data-label="STATUT"><span class="badge-status in-progress">En cours</span></td>
+                            <td data-label="TOTAL">120$</td>
+                            <td><a href="#" class="link-details">Voir les détails <i class="fas fa-arrow-right"></i></a>
+                            </td>
+                        </tr>
+                        <!-- Commande 2 : Livrée -->
+                        <tr data-status="delivered" data-date="2026-01-05">
+                            <td>
+                                <div class="order-id">#CMD-2026-884</div>
+                                <div class="vendor-name">Vendeur: Maison Chic</div>
+                            </td>
+                            <td data-label="DATE">05 Jan 2026</td>
+                            <td data-label="ARTICLES">
+                                <div class="product-stack">
+                                    <img src="../image/produit/sac à dos.png" alt="Sac">
+                                </div>
+                            </td>
+                            <td data-label="STATUT"><span class="badge-status delivered">Livrée</span></td>
+                            <td data-label="TOTAL">450$</td>
+                            <td><a href="#" class="link-details">Voir les détails <i class="fas fa-arrow-right"></i></a>
+                            </td>
+                        </tr>
+                        <!-- Commande 3 : Livrée -->
+                        <tr data-status="delivered" data-date="2023-09-15">
+                            <td>
+                                <div class="order-id">#CMD-2023-712</div>
+                                <div class="vendor-name">Vendeur: Fashion Hub</div>
+                            </td>
+                            <td data-label="DATE">15 Sept 2023</td>
+                            <td data-label="ARTICLES">
+                                <div class="product-stack">
+                                    <img src="../image/produit/Chaussure.png" alt="Chaussure">
+                                    <img src="../image/produit/Lunette.png" alt="Lunette">
+                                    <span class="stack-more">+2</span>
+                                </div>
+                            </td>
+                            <td data-label="STATUT"><span class="badge-status delivered">Livrée</span></td>
+                            <td data-label="TOTAL">550$</td>
+                            <td><a href="#" class="link-details">Voir les détails <i class="fas fa-arrow-right"></i></a>
+                            </td>
+                        </tr>
+                        <!-- Commande 4 : Annulée -->
+                        <tr data-status="cancelled" data-date="2023-09-20">
+                            <td>
+                                <div class="order-id">#CMD-2023-750</div>
+                                <div class="vendor-name">Vendeur: SOKO Direct</div>
+                            </td>
+                            <td data-label="DATE">20 Sept 2023</td>
+                            <td data-label="ARTICLES">
+                                <div class="product-stack">
+                                    <img src="../image/produit/iPhone 15 series.png" alt="iPhone">
+                                </div>
+                            </td>
+                            <td data-label="STATUT"><span class="badge-status cancelled">Annulée</span></td>
+                            <td data-label="TOTAL">350$</td>
+                            <td><a href="#" class="link-details">Voir les détails <i class="fas fa-arrow-right"></i></a>
+                            </td>
+                        </tr>
+                        <!-- Commande 5 : Livrée -->
+                        <tr data-status="delivered" data-date="2023-09-01">
+                            <td>
+                                <div class="order-id">#CMD-2023-689</div>
+                                <div class="vendor-name">Vendeur: Electro World</div>
+                            </td>
+                            <td data-label="DATE">01 Sept 2023</td>
+                            <td data-label="ARTICLES">
+                                <div class="product-stack">
+                                    <img src="../image/produit/Ecran1.png" alt="Ecran">
+                                </div>
+                            </td>
+                            <td data-label="STATUT"><span class="badge-status delivered">Livrée</span></td>
+                            <td data-label="TOTAL">210$</td>
+                            <td><a href="#" class="link-details">Voir les détails <i class="fas fa-arrow-right"></i></a>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <!-- Pagination footer -->
+                <div class="table-footer">
+                    <div class="table-info">Affichage de 1 à 5 sur 12 commandes</div>
+                    <div class="pagination">
+                        <button class="pag-btn"><i class="fas fa-chevron-left"></i></button>
+                        <button class="pag-btn active">1</button>
+                        <button class="pag-btn">2</button>
+                        <button class="pag-btn">3</button>
+                        <button class="pag-btn"><i class="fas fa-chevron-right"></i></button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer principal -->
+    <footer class="history-footer">
+        <div class="container footer-flex">
+            <div class="footer-copy">
+                &copy; 2023 SOKOLINK. Tous droits réservés.
+            </div>
+            <div class="footer-links-simple">
+                <a href="#">Confidentialité</a>
+                <a href="#">Conditions d'utilisation</a>
+                <a href="#">Aide</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Script principal -->
+    <script src="../javascript/script.js"></script>
+    <script src="historique.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,909 @@
+/* =========================================================================
+   STYLE SPÉCIFIQUE À LA PAGE D'HISTORIQUE
+   -------------------------------------------------------------------------
+   Ce fichier gère l'affichage du dashboard de l'historique des achats,
+   incluant le tableau, les filtres et les badges de statut.
+   ========================================================================= */
+
+body {
+    background-color: var(--bg-light);
+    /* Fond légèrement bleuté pour un aspect dashboard */
+}
+
+/* --- Conteneur Principal --- */
+.history-main {
+    padding: 3rem 0;
+    min-height: calc(100vh - 250px);
+}
+
+.container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* --- En-tête de la Page (Nouveau Design) --- */
+.breadcrumb {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    padding: 1.5rem 0;
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    font-family: var(--font-body);
+}
+
+.breadcrumb a {
+    text-decoration: none;
+    color: var(--text-muted);
+    transition: color 0.3s;
+}
+
+.breadcrumb a:hover {
+    color: var(--primary-blue);
+}
+
+.breadcrumb i {
+    font-size: 0.7rem;
+    opacity: 0.5;
+}
+
+.breadcrumb span {
+    color: var(--primary-blue);
+    font-weight: 600;
+}
+
+/* Les styles du header sont définis plus bas dans la section spécifique au header */
+
+.history-header-flex {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-bottom: 2.5rem;
+    gap: 2rem;
+}
+
+.history-title-box {
+    flex: 1;
+}
+
+.history-title-box h1 {
+    font-size: 2.2rem;
+    color: var(--primary-blue);
+    font-weight: 700;
+    margin-bottom: 0.8rem;
+    font-family: var(--font-heading);
+}
+
+.history-title-box p {
+    color: var(--text-light);
+    font-size: 1rem;
+    max-width: 600px;
+    line-height: 1.5;
+}
+
+/* --- Filtre de Date (Dropdown Custom) --- */
+.date-filter {
+    position: relative;
+    /* Pour le positionnement du dropdown */
+}
+
+.btn-date {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    padding: 10px 18px;
+    background-color: var(--bg-white);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    cursor: pointer;
+    font-family: var(--font-body);
+    font-size: 0.9rem;
+    color: var(--text-dark);
+    transition: all 0.3s ease;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.02);
+}
+
+.btn-date:hover {
+    border-color: #2F54EB;
+    box-shadow: 0 4px 12px rgba(47, 84, 235, 0.1);
+}
+
+/* Menu déroulant de dates */
+.date-dropdown {
+    position: absolute;
+    top: calc(100% + 10px);
+    right: 0;
+    width: 220px;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+    border: 1px solid #eee;
+    padding: 8px;
+    z-index: 100;
+    display: none;
+    /* Caché par défaut */
+    flex-direction: column;
+    animation: slideDown 0.3s ease-out;
+}
+
+/* Affichage du dropdown via JS */
+.date-dropdown.show {
+    display: flex;
+}
+
+.date-option {
+    padding: 12px 15px;
+    border-radius: 8px;
+    font-size: 0.9rem;
+    color: var(--text-dark);
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.date-option:hover {
+    background-color: #f5f6fa;
+    color: #2F54EB;
+}
+
+/* Animation pour l'ouverture du dropdown */
+@keyframes slideDown {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* --- Onglets de Statut --- */
+.history-tabs {
+    display: flex;
+    gap: 1.5rem;
+    border-bottom: 1px solid var(--border-color);
+    margin-bottom: 2rem;
+    padding-bottom: 0;
+}
+
+.tab-item {
+    background: none;
+    border: none;
+    padding: 12px 10px;
+    font-size: 0.95rem;
+    font-weight: 500;
+    color: var(--text-light);
+    cursor: pointer;
+    position: relative;
+    font-family: var(--font-body);
+    transition: all 0.3s;
+}
+
+.tab-item:hover {
+    color: var(--primary-orange);
+}
+
+.tab-item.active {
+    color: var(--primary-orange);
+    font-weight: 600;
+}
+
+.tab-item.active::after {
+    content: "";
+    position: absolute;
+    bottom: -1px;
+    left: 0;
+    width: 100%;
+    height: 3px;
+    background-color: var(--primary-orange);
+    border-radius: 3px 3px 0 0;
+}
+
+.tab-count {
+    background-color: var(--bg-light);
+    color: var(--text-muted);
+    font-size: 0.75rem;
+    padding: 2px 8px;
+    border-radius: 50px;
+    margin-left: 5px;
+    font-weight: 600;
+}
+
+.tab-item.active .tab-count {
+    background-color: rgba(255, 138, 0, 0.1);
+    color: var(--primary-orange);
+}
+
+/* --- Cleanup styles obsolètes --- */
+/* Les styles de recherche sont maintenant gérés dans le header ou via les classes spécifiques */
+
+/* --- Conteneur du Tableau --- */
+.table-container {
+    background: var(--bg-white);
+    border-radius: var(--card-radius);
+    padding: 1.5rem;
+    box-shadow: var(--shadow);
+    overflow-x: auto;
+}
+
+.history-table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 800px;
+}
+
+.history-table th {
+    text-align: left;
+    padding: 1rem;
+    color: #6B7280;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    border-bottom: 1px solid #F0F2F5;
+    background-color: #F8F9FA;
+    font-family: var(--font-heading);
+}
+
+.history-table td {
+    padding: 1.25rem 1rem;
+    border-bottom: 1px solid #F0F2F5;
+    color: var(--text-dark);
+    font-size: 0.9rem;
+    vertical-align: middle;
+    font-family: var(--font-body);
+}
+
+.history-table tr:last-child td {
+    border-bottom: none;
+}
+
+.order-id {
+    font-weight: 700;
+    color: var(--primary-blue);
+    margin-bottom: 2px;
+}
+
+.vendor-name {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+}
+
+/* --- Cellule Articles (Images superposées) --- */
+.product-stack {
+    display: flex;
+    align-items: center;
+}
+
+.product-stack img {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    border: 2px solid var(--bg-white);
+    object-fit: cover;
+    margin-right: -10px;
+    background-color: var(--bg-light);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.stack-more {
+    font-size: 0.7rem;
+    color: var(--text-muted);
+    margin-left: 15px;
+    font-weight: 600;
+}
+
+.total-price {
+    font-weight: 700;
+    color: var(--primary-blue);
+}
+
+/* --- Badges de Statut (Style avec Point) --- */
+.badge-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 14px;
+    border-radius: 50px;
+    font-size: 0.75rem;
+    font-weight: 600;
+}
+
+.badge-status::before {
+    content: "";
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+}
+
+.badge-status.in-progress {
+    background-color: rgba(255, 138, 0, 0.1);
+    color: var(--primary-orange);
+}
+
+.badge-status.in-progress::before {
+    background-color: var(--primary-orange);
+}
+
+.badge-status.delivered {
+    background-color: rgba(76, 175, 80, 0.1);
+    color: #2e7d32;
+}
+
+.badge-status.delivered::before {
+    background-color: #4caf50;
+}
+
+.badge-status.cancelled {
+    background-color: rgba(0, 0, 0, 0.05);
+    color: #666;
+}
+
+.badge-status.cancelled::before {
+    background-color: #999;
+}
+
+/* --- Lien d'Action --- */
+.link-details {
+    color: #2F54EB;
+    text-decoration: none;
+    font-size: 0.85rem;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    transition: all 0.3s ease;
+}
+
+.link-details:hover {
+    color: #FF8A00;
+    transform: translateX(3px);
+}
+
+/* --- Footer du Tableau (Pagination) --- */
+.table-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.5rem 0.5rem 0;
+    margin-top: 1rem;
+    border-top: 1px solid var(--bg-light);
+}
+
+.table-info {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+}
+
+.pagination {
+    display: flex;
+    gap: 0.5rem;
+}
+
+.pag-btn {
+    width: 32px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--border-color);
+    background: var(--bg-white);
+    border-radius: 4px;
+    color: var(--text-muted);
+    cursor: pointer;
+    font-size: 0.85rem;
+    transition: all 0.2s;
+}
+
+.pag-btn:hover {
+    border-color: var(--primary-blue);
+    color: var(--primary-blue);
+}
+
+.pag-btn.active {
+    background-color: var(--primary-blue);
+    color: white;
+    border-color: var(--primary-blue);
+}
+
+/* --- Footer de Page --- */
+.history-footer {
+    background-color: var(--bg-white);
+    padding: 2rem 0;
+    border-top: 1px solid var(--border-color);
+    margin-top: 3rem;
+}
+
+.footer-flex {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+}
+
+.footer-copy {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+}
+
+.footer-links-simple {
+    display: flex;
+    gap: 2rem;
+}
+
+.footer-links-simple a {
+    text-decoration: none;
+    color: #777;
+    font-size: 0.9rem;
+    transition: color 0.3s;
+}
+
+.footer-links-simple a:hover {
+    color: var(--primary-blue);
+}
+
+/* --- Effet au survol des lignes --- */
+.history-table tr:hover td {
+    background-color: #fafbfc;
+}
+
+/* --- Styles pour le Header et Footer (Ajustements pour correspondre à l'image foncée) --- */
+header {
+    background-color: var(--primary-blue) !important;
+    box-shadow: none;
+    padding: 0.8rem 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 2rem;
+}
+
+header .logo {
+    color: var(--primary-white) !important;
+    flex-shrink: 0;
+}
+
+.header-search {
+    flex: 1;
+    max-width: 600px;
+}
+
+.header-search .search-box {
+    position: relative;
+    width: 100%;
+}
+
+/* Style de l'input de recherche (Fond sombre translucide) */
+.header-search .search-box input {
+    background-color: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    color: white;
+    padding: 12px 15px 12px 48px;
+    /* Espace à gauche pour l'icône */
+    border-radius: 12px;
+    width: 100%;
+    outline: none;
+    font-size: 0.95rem;
+    transition: all 0.3s ease;
+}
+
+.header-search .search-box input:focus {
+    background-color: rgba(255, 255, 255, 0.12);
+    border-color: rgba(255, 255, 255, 0.3);
+}
+
+.header-search .search-box input::placeholder {
+    color: rgba(255, 255, 255, 0.5);
+    font-weight: 400;
+}
+
+/* Positionnement de l'icône loupe à l'intérieur */
+.header-search .search-box i {
+    position: absolute;
+    left: 18px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: rgba(255, 255, 255, 0.5);
+    font-size: 1.1rem;
+    pointer-events: none;
+    /* L'icône ne gêne pas le clic */
+}
+
+header nav {
+    flex-shrink: 0;
+}
+
+header nav a {
+    color: var(--primary-white) !important;
+    flex-direction: row !important;
+    font-weight: 500;
+}
+
+header nav a .nav-icon {
+    display: none;
+    /* Cache les icônes texte si elles existent */
+}
+
+header nav a:hover {
+    color: var(--primary-orange) !important;
+}
+
+.header-right {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    flex-shrink: 0;
+}
+
+.header-right .icon-link {
+    color: var(--primary-white);
+    font-size: 1.2rem;
+    transition: color 0.3s;
+    text-decoration: none;
+}
+
+.header-right .icon-link:hover {
+    color: var(--primary-orange);
+}
+
+.user-profile {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+    padding: 5px 8px;
+    border-radius: 20px;
+    transition: background 0.3s;
+}
+
+.user-profile:hover {
+    background-color: rgba(255, 255, 255, 0.05);
+}
+
+.header-avatar {
+    width: 32px;
+    height: 32px;
+    background-color: #666;
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 0.85rem;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.profile-text {
+    color: white;
+    font-size: 0.9rem;
+    font-weight: 500;
+}
+
+/* --- Styles des Icônes Header --- */
+.header-icons {
+    display: flex;
+    align-items: center;
+    gap: 1.2rem;
+}
+
+.header-icons .icon-link {
+    position: relative;
+    color: white;
+    font-size: 1.2rem;
+    cursor: pointer;
+    transition: color 0.3s;
+}
+
+.header-icons .icon-link:hover {
+    color: var(--primary-orange);
+}
+
+.btn-sell {
+    background-color: var(--primary-orange);
+    color: white;
+    text-decoration: none;
+    padding: 8px 20px;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 0.95rem;
+    transition: all 0.3s ease;
+}
+
+.btn-sell:hover {
+    background-color: #e67e00;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(255, 138, 0, 0.2);
+}
+
+.cart-icon {
+    position: relative;
+}
+
+.cart-badge {
+    position: absolute;
+    top: -5px;
+    right: -5px;
+    width: 10px;
+    height: 10px;
+    background-color: var(--primary-orange);
+    border-radius: 50%;
+    border: 2px solid var(--primary-blue);
+}
+
+/* --- Bouton Menu Mobile --- */
+.mobile-toggle {
+    display: none;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 8px;
+    margin-right: 15px;
+    transition: transform 0.2s ease;
+}
+
+.mobile-toggle:active {
+    transform: scale(0.9);
+}
+
+.mobile-toggle svg {
+    display: block;
+}
+
+/* =========================================================================
+   RESPONSIVE DESIGN (MOBILE & TABLETTE)
+   ========================================================================= */
+
+@media (max-width: 1100px) {
+    header nav {
+        margin: 0 1rem;
+    }
+}
+
+@media (max-width: 992px) {
+    header nav {
+        display: none !important;
+        /* Force la disparition sur tablette */
+    }
+
+    .mobile-toggle {
+        display: block !important;
+        /* Force l'apparition */
+    }
+
+    header .header-search {
+        max-width: 250px;
+    }
+
+    .container {
+        padding: 0 15px;
+    }
+}
+
+@media (max-width: 768px) {
+
+    /* Menu mobile en mode Sidebar */
+    header nav {
+        position: fixed !important;
+        top: 0 !important;
+        left: -280px !important;
+        /* Caché à gauche */
+        width: 280px !important;
+        height: 100vh !important;
+        background-color: var(--primary-blue) !important;
+        display: flex !important;
+        /* Uniquement visible via JS (.show) */
+        flex-direction: column !important;
+        justify-content: flex-start !important;
+        padding: 80px 30px !important;
+        z-index: 2000 !important;
+        transition: left 0.4s cubic-bezier(0.23, 1, 0.32, 1) !important;
+        box-shadow: 10px 0 30px rgba(0, 0, 0, 0.3) !important;
+    }
+
+    header nav.show {
+        left: 0 !important;
+    }
+
+    .nav-links {
+        flex-direction: column !important;
+        gap: 1.5rem !important;
+        width: 100% !important;
+        display: flex !important;
+    }
+
+    .nav-links li a {
+        color: white !important;
+        font-size: 1.2rem !important;
+        padding: 12px 0 !important;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1) !important;
+        width: 100% !important;
+        text-align: left !important;
+    }
+
+    .nav-links li:last-child a {
+        border-bottom: none !important;
+    }
+
+    /* --- Page Content Responsive --- */
+    .history-main {
+        padding: 1.5rem 0;
+    }
+
+    .history-header-flex {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 1.5rem;
+        margin-bottom: 2rem;
+    }
+
+    .history-title-box h1 {
+        font-size: 1.8rem;
+    }
+
+    .history-title-box p {
+        font-size: 0.9rem;
+    }
+
+    /* Onglets avec scroll horizontal */
+    .history-tabs {
+        gap: 0;
+        overflow-x: auto;
+        white-space: nowrap;
+        padding-bottom: 10px;
+        margin-bottom: 1.5rem;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+        /* Firefox */
+    }
+
+    .history-tabs::-webkit-scrollbar {
+        display: none;
+        /* Chrome, Safari, etc. */
+    }
+
+    .tab-item {
+        padding: 12px 15px;
+        font-size: 0.9rem;
+        flex-shrink: 0;
+    }
+
+    /* Filtre de date */
+    .date-filter {
+        width: 100%;
+    }
+
+    .date-filter-btn {
+        width: 100%;
+        justify-content: space-between;
+    }
+
+    /* --- TRANSFORMATION DU TABLEAU EN CARTES --- */
+    .table-container {
+        padding: 0;
+        background: transparent;
+        box-shadow: none;
+    }
+
+    .history-table,
+    .history-table thead,
+    .history-table tbody,
+    .history-table th,
+    .history-table td,
+    .history-table tr {
+        display: block;
+        /* On casse la structure tableau */
+        width: 100%;
+    }
+
+    .history-table thead {
+        display: none;
+        /* On cache les entêtes */
+    }
+
+    .history-table tbody tr {
+        background: white;
+        border-radius: 16px;
+        margin-bottom: 1.5rem;
+        padding: 20px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+        border: 1px solid #eee;
+    }
+
+    .history-table td {
+        padding: 8px 0;
+        border: none !important;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        text-align: right;
+    }
+
+    /* On ajoute des labels via CSS (pseudo-elements) pour compenser l'en-tête cachée */
+    .history-table td::before {
+        content: attr(data-label);
+        font-weight: 600;
+        color: var(--text-muted);
+        text-align: left;
+        font-size: 0.8rem;
+        text-transform: uppercase;
+    }
+
+    /* Cas spéciaux : La première cellule (ID & Vendeur) */
+    .history-table td:first-child {
+        flex-direction: column;
+        align-items: flex-start;
+        text-align: left;
+        border-bottom: 1px solid #f5f5f5 !important;
+        padding-bottom: 15px;
+        margin-bottom: 10px;
+    }
+
+    .history-table td:first-child::before {
+        display: none;
+        /* Pas de label pour l'ID */
+    }
+
+    .history-table td:first-child .order-id {
+        font-size: 1.1rem;
+        margin-bottom: 4px;
+    }
+
+    /* Cas spéciaux : Les articles */
+    .history-table td:nth-child(3) {
+        order: 2;
+        /* On peut réorganiser l'ordre visuel */
+    }
+
+    /* Cas spéciaux : L'action (Action center-aligned) */
+    .history-table td:last-child {
+        justify-content: center;
+        border-top: 1px solid #f5f5f5 !important;
+        margin-top: 10px;
+        padding-top: 15px;
+    }
+
+    .history-table td:last-child::before {
+        display: none;
+    }
+
+    .link-details {
+        font-size: 1rem;
+        width: 100%;
+        justify-content: center;
+        background-color: #f8f9ff;
+        padding: 12px;
+        border-radius: 8px;
+    }
+
+    /* Footer Tableau */
+    .table-footer {
+        flex-direction: column;
+        gap: 1.5rem;
+        text-align: center;
+    }
+
+    .pagination {
+        justify-content: center;
+    }
+
+    /* Footer Global */
+    .footer-flex {
+        flex-direction: column;
+        text-align: center;
+        gap: 2rem;
+    }
+
+    .footer-links-simple {
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 1rem;
+    }
+
+    /* Masquer la barre de recherche sur mobile */
+    .header-search {
+        display: none !important;
+    }
+}
